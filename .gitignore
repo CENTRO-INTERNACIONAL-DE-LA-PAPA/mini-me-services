@@ -1,0 +1,19 @@
+node_modules
+dist
+
+# Neon writes the branch's DATABASE_URL into one of these: `neon deploy` pulls it unless
+# --no-env-pull is given, and `neon env pull` writes it outright.
+.env
+.env.*
+
+# The Neon CLI's local project link.
+.neon
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor directories and files
+.vscode/
+.idea
+.DS_Store
