@@ -1,4 +1,4 @@
--- services/telemetry/migrations/0001_init.sql
+-- 0001_init.sql
 -- Target: the `mini-me-telemetry` Neon project (blue-band-19101509, aws-us-east-2),
 -- database `mini_me_telemetry`, branch `main`. Applied by a hand-written migration runner
 -- (no ORM), tracked in `schema_migrations`.

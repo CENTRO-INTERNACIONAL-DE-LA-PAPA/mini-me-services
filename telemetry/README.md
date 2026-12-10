@@ -1,12 +1,12 @@
-# `services/telemetry`
+# `telemetry`
 
 The ingestion service for Mini-Me's usage data: a Neon Function (Hono, `pg`, Zod) in front of the
 `mini-me-telemetry` Neon Postgres project. It is deployed on its own, independently of the desktop
 app's release cycle.
 
-The contract it implements is
-`openspec/changes/2026-12-03-usage-data/design/api-contract.md`; the schema is the `migrations/`
-directory, which is the executed form of that change's `design/remote-schema.sql`.
+The contract it implements is `docs/api-contract.md`, which the desktop app's repository keeps a
+copy of: changing one means changing both. The schema is the `migrations/` directory, the executed
+form of `docs/remote-schema.sql`.
 
 ## Environment
 
@@ -47,7 +47,7 @@ Two are deployed from this directory (`neon.ts`):
 the triggers they declare, and prints each function's invocation URL.
 
 ```sh
-cd services/telemetry
+cd telemetry
 neon deploy --project-id blue-band-19101509 --branch dev --no-env-pull
 ```
 
@@ -132,8 +132,8 @@ its original credential or any other.
 
 Also not an endpoint, and for the same reason. Forcing erasure of retained (soft-deleted, inside
 its retention window) or already-purged-but-tombstoned data ahead of schedule, for a genuine privacy
-request, is a manual, access-controlled operation against the database. See the change's
-`design.md` ("Deletion and retention") for what the ordinary, scheduled path does instead.
+request, is a manual, access-controlled operation against the database. What the ordinary,
+scheduled path does instead is `docs/api-contract.md` under `POST /v1/ingest`.
 
 It is the purge's own statement, run early, against one conversation — in one transaction, taking
 the same advisory lock every ingest transaction takes for that conversation, with the tombstone

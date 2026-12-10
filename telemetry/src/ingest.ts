@@ -21,7 +21,7 @@ const uuid = z.uuid().toLowerCase();
 const timestamp = z.iso.datetime({ offset: true });
 
 // `title` and `content` are `.optional()`, never nullable: a client that may not share them omits
-// the field entirely (design/api-contract.md). Every other nullable field is a value that exists
+// the field entirely (docs/api-contract.md). Every other nullable field is a value that exists
 // and is empty — a reply that had no error, an invocation that was not streamed — so it is sent.
 // `share_content` is the client's decision for this conversation, taken once when it was created.
 const conversationEntry = z
