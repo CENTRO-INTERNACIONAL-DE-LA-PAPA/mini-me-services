@@ -26,7 +26,13 @@ not wanted.
 npm run migrate     # apply every pending migration (needs DATABASE_URL_UNPOOLED)
 npm run typecheck
 npm test            # starts a real Postgres in Docker; Docker must be running
+
+node scripts/e2e.ts <https://…>   # exercise a deployed branch end to end
 ```
+
+`scripts/e2e.ts` is a probe, not a test: it talks to a branch that is already deployed, as a
+client that is not the app, and writes real rows under a throwaway installation id it leaves
+revoked. Point it at a branch whose data can carry that.
 
 ## Functions
 
