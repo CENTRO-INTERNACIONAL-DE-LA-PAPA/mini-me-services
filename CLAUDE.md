@@ -76,8 +76,9 @@ not name.
   `dev` and reaches `dev` through a pull request into `dev`, merged with a merge commit
   (`gh pr merge --merge`) once the user has approved it.
 - Every PR targets `dev`. The only PR into `main` is the one that merges `dev` into `main`.
-- CI runs the tests on every pull request into `dev` or `main`; direct pushes to `dev` are not
-  tested.
+- CI runs on pull requests into `dev` or `main`, each workflow only for its own folder: the
+  telemetry tests when `telemetry/` changes, the site's build when `web/` changes. Direct pushes
+  to `dev` are not tested.
 - When unsure whether a change is small, ask.
 
 ### Pull request template
