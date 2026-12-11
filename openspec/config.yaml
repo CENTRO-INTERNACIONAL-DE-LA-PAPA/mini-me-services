@@ -8,6 +8,8 @@ context: |
   Glossary (use these terms exactly):
   - Service: one deployable package in this repository, with its own `package.json` and its own
     entry in `neon.ts`. One so far: `telemetry`.
+  - Site: the Mini-Me website in `web/`, a static page published to GitHub Pages. It is not a
+    service: it has no `neon.ts` entry, no database, and talks only to GitHub's public API.
   - Function: a Neon Function — the deployed form of a service's entry point. `telemetry` deploys
     two: the `/v1` service itself, and `maintenance`, which a schedule trigger invokes.
   - Branch: a Neon branch. Each carries its own copy of the database and its own functions, and
@@ -50,8 +52,8 @@ rules:
     - Flag any new external service, credential, or cost.
   specs:
     - Use the glossary terms exactly; "service", not "server".
-    - A requirement here is one this service can satisfy on its own. What the app must do belongs
-      in the app's repository.
+    - A requirement here is one this service, or the site, can satisfy on its own. What the app
+      must do belongs in the app's repository.
     - When a requirement changes an endpoint's request, response or status codes, state the
       change in the contract's own terms.
   design:

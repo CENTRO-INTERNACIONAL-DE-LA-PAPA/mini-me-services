@@ -1,10 +1,12 @@
-# Runs the tests on every pull request: into dev, and the one that merges dev into main.
-# Direct pushes to dev are small, non-breaking changes, so they are not tested.
+# Runs the telemetry tests on every pull request that changes telemetry/: into dev, and the one
+# that merges dev into main. Direct pushes to dev are small, non-breaking changes, so they are not
+# tested.
 name: CI
 
 on:
   pull_request:
     branches: [dev, main]
+    paths: ["telemetry/**", ".github/workflows/ci.yml"]
 
 permissions:
   contents: read
