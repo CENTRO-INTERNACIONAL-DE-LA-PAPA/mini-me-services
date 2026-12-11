@@ -4,7 +4,7 @@ The backend services the Mini-Me desktop app talks to. The app itself lives in
 [mini-me-v2](https://github.com/CENTRO-INTERNACIONAL-DE-LA-PAPA/mini-me-v2). Nothing here ships
 inside it: each service is deployed on its own, and the two repositories release independently.
 
-One service so far.
+One service so far, and the Mini-Me website.
 
 ## `telemetry/`
 
@@ -14,6 +14,15 @@ what went wrong, and the conversations whose text the user chose to share. A Neo
 
 See [`telemetry/README.md`](telemetry/README.md) for its environment, its commands and how it is
 deployed.
+
+## `web/`
+
+The Mini-Me website: a static page that offers the latest desktop builds for each system, read
+from `mini-me-v2`'s GitHub releases. Published to GitHub Pages at
+<https://centro-internacional-de-la-papa.github.io/mini-me-services/>. It is not a service: it
+calls nothing here.
+
+See [`web/README.md`](web/README.md) for its commands and how it is published.
 
 ## The contract with the app
 
